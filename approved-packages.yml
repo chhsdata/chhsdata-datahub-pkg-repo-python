@@ -1,0 +1,56 @@
+# approved-packages.yml
+#
+# Registry of all Python packages approved for use on CDII DataHub
+# Databricks clusters. Every entry here has passed the full vetting process:
+# source review, license review, checksum verification, and CVE scan.
+#
+# Fields:
+#   name          — PyPI package name (use hyphens, not underscores)
+#   version       — Exact pinned version. Never use >= or ranges.
+#   author        — Package author as listed on PyPI / GitHub
+#   license       — SPDX license identifier (e.g. MIT, BSD-3-Clause, Apache-2.0)
+#   pypi_url      — Direct link to the versioned PyPI page
+#   source_url    — Package source repository (GitHub or equivalent)
+#   approved_date — Date this version was approved (YYYY-MM-DD)
+#   approved_by   — CDII team member who completed the vetting review
+#   jira_story    — Jira story that required this package
+#   whl_file      — Filename of the Linux x86_64 wheel stored in this repo
+#   whl_sha256    — SHA256 checksum of the wheel file (verified against PyPI)
+#   sdist_file    — Filename of the source distribution stored in this repo
+#   sdist_sha256  — SHA256 checksum of the source distribution (verified against PyPI)
+#   python_min    — Minimum Python version required
+#   python_note   — Any Python version compatibility notes
+#   cve_scan      — Result of pip-audit scan (PASS / FAIL)
+#   cve_scan_date — Date the CVE scan was last run (YYYY-MM-DD)
+#   cve_tool      — Tool and version used for the CVE scan
+#   notes         — Any additional notes relevant to this package
+
+packages:
+  - name: uuid-utils
+    version: "0.10.0"
+    contributor: Amin Alaee (me@aminalaee.dev)
+    license: BSD-3-Clause
+    pypi_url: https://pypi.org/project/uuid-utils/0.10.0/
+    source_url: https://github.com/aminalaee/uuid-utils
+    approved_date: "2026-05-18"
+    approved_by: CDII DataHub Platform Team
+    jira_story: HUB-1630
+    whl_file: uuid_utils-0.10.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+    whl_sha256: 263b2589111c61decdd74a762e8f850c9e4386fb78d2cf7cb4dfc537054cda1b
+    sdist_file: uuid_utils-0.10.0.tar.gz
+    sdist_sha256: 5db0e1890e8f008657ffe6ded4d9459af724ab114cfe82af1557c87545301539
+    python_min: "3.9"
+    python_note: >
+      The abi3 wheel (cp39-abi3) is compatible with Python 3.9 through 3.12+.
+      Version 0.10.0 is the last release supporting Python 3.9.
+      Upgrading beyond 0.10.0 requires Databricks Runtime 13.x+ (Python 3.10+).
+    cve_scan: PASS
+    cve_scan_date: "2026-05-18"
+    cve_tool: pip-audit 2.9.0 (OSV database)
+    notes: >
+      Rust-based drop-in replacement for Python's uuid module. Provides uuid7()
+      for time-ordered UUID v7 generation. Mandated by engineering director as
+      the CDII standard for all new unique identifier (CCI) generation.
+      Endorsed by the Python core team as the recommended uuid7 implementation
+      pending addition to the Python standard library (added in Python 3.14 —
+      migrate to stdlib when DBR ships Python 3.14).
