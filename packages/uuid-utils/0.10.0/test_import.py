@@ -1,8 +1,8 @@
 # test_import.py — uuid-utils 0.10.0
 #
 # Purpose: Verify that uuid-utils is correctly installed and functional.
-# This script is committed to the GitHub repository so that GitHub's
-# dependency scanning (Dependabot) runs automatically on every pull request.
+# This script confirms basic import and behavior — run it on a Databricks
+# cluster after installing the wheel to validate the package works as expected.
 #
 # How to run on a Databricks cluster:
 #   1. Attach this file as a notebook or run via %run in another notebook

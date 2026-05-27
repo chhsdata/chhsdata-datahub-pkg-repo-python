@@ -9,7 +9,7 @@
 | Copyright Holder  | Amin Alaee, 2023                               |
 | Source Confirmed  | GitHub API — https://github.com/aminalaee/uuid-utils |
 | Review Date       | 2026-05-18                                     |
-| Reviewed By       | CDII DataHub Platform Team                     |
+| Reviewed By       | Sunil Biradar (@sunil-chhs)                    |
 
 ## License Text (Full)
 
@@ -72,6 +72,14 @@ internal deployment, or redistribution within the CDII platform.
   government-compatible. The approved-packages.yml entry reflects the
   confirmed value (BSD-3-Clause).
 
+## Evaluation Criteria
+
+Licenses are evaluated against the CDII approved list: MIT, BSD-2-Clause,
+BSD-3-Clause, Apache-2.0, PSF. Packages under these licenses may be approved
+without legal review. Copyleft licenses (GPL, LGPL, AGPL) require legal review
+before approval.
+
 ## Verdict
 
-APPROVED — No legal review required.
+APPROVED by Sunil Biradar (@sunil-chhs) — BSD-3-Clause is on the CDII approved
+permissive license list. No legal review required.
