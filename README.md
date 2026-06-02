@@ -23,7 +23,7 @@ datahub-pkg-repo-python/
 │           ├── checksum.md        # SHA256 checksums verified against PyPI
 │           ├── scan-results.md    # pip-audit CVE scan output
 │           ├── license-review.md  # License compatibility review
-│           └── test_import.py     # Import test (triggers GitHub dependency scanning)
+│           └── test_import.py     # Import test — validates install on a live cluster
 └── sample-notebooks/              # Reference notebooks showing approved package usage
 ```
 
@@ -52,8 +52,8 @@ until all steps are complete and branch protection checks pass.
    resolved or formally accepted before merge.
 
 5. **Write test_import.py** — A minimal script that imports the package and
-   confirms basic functionality. This file triggers GitHub's dependency scanning
-   (Dependabot) on every PR.
+   confirms basic functionality. Run this on a live cluster after installing
+   the wheel to validate the package works as expected.
 
 6. **Update approved-packages.yml** — Add an entry with all fields populated
    (version, license, checksums, scan date, Jira story).
@@ -64,9 +64,23 @@ Full process documentation: [Confluence — CDII Package Governance](https://con
 
 ## Installing an Approved Package on Databricks
 
-Approved `.whl` files are stored in this repository. To install on a cluster:
+Approved `.whl` files are stored in this repository. Use the method that matches
+your workspace type.
 
-**Step 1 — Upload the wheel to DBFS or a Databricks Volume**
+### Method A — Cluster Libraries UI (Unity Catalog workspaces)
+
+Unity Catalog workspaces do not expose DBFS in the same way as legacy workspaces.
+Use the cluster Libraries UI instead:
+
+1. Go to **Compute** in the left sidebar and select your cluster
+2. Click the **Libraries** tab → **Install new** → **Upload**
+3. Upload the `.whl` file from this repository:
+   `packages/uuid-utils/0.10.0/uuid_utils-0.10.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl`
+4. Wait for status to show **Installed**
+
+### Method B — DBFS path via %pip (legacy workspaces)
+
+**Step 1 — Upload the wheel to DBFS**
 
 ```bash
 # Upload via Databricks CLI (run from your local machine)
@@ -81,7 +95,7 @@ databricks fs cp packages/uuid-utils/0.10.0/uuid_utils-0.10.0-cp39-abi3-manylinu
 %pip install /dbfs/FileStore/packages/uuid_utils-0.10.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 ```
 
-**Step 3 — Verify**
+### Verify the installation
 
 ```python
 import uuid_utils
